@@ -1,0 +1,32 @@
+/* Definimos color corporativo Turquesa */
+.text-teal {
+    color: #00897b !important;
+}
+
+.btn-teal {
+    background-color: #00897b;
+    color: white;
+    transition: background-color 0.3s;
+    border: none;
+}
+
+.btn-teal:hover {
+    background-color: #00695c;
+    color: white;
+}
+
+/* Configuración del Hero (Portada) */
+.hero-section {
+    /* El degradado oscurece la imagen para que el texto blanco se lea bien */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 80vh; /* Ocupa el 80% del alto de la ventana */
+}
+
+/* Fondo general suave para la página */
+:host {
+    display: block;
+    background-color: #f4f4f4;
+}

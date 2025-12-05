@@ -1,0 +1,64 @@
+/* --- FONDO GENERAL (Igual a Estaciones) --- */
+.main-content {
+    background-color: #0f343e; /* Verde petróleo oscuro */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente si sobra espacio */
+}
+
+/* --- HERO (Imagen Montañas) --- */
+.hero-reservas {
+    /* Misma imagen de montañas */
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                url('https://peruretail.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/cevicheria4.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+/* --- TARJETAS AZULES --- */
+.card-reserva {
+    background-color: #00609c; /* Azul corporativo brillante */
+    border: none;
+    /* La magia de la esquina redondeada: 
+       Solo redondeamos la esquina superior derecha (50px) y las otras un poco o nada */
+    border-radius: 0 60px 0 0; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    min-height: 200px; /* Altura mínima para que se vean iguales */
+}
+
+.card-reserva:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+}
+
+/* --- ICONOS --- */
+.icono-grande {
+    width: 80px;  /* Tamaño grande */
+    height: 80px;
+    color: white;
+    stroke-width: 2.5; /* Grosor de la línea del icono */
+}
+
+/* Truco para el icono de grupo (juntar iconos) */
+.ms-n2 {
+    margin-left: -30px; /* Superpone el tercer muñeco un poco */
+}
+
+/* Botón transparente */
+.btn-outline-light {
+    border-width: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: #00609c;
+}

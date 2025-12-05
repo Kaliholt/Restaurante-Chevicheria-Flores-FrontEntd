@@ -1,0 +1,29 @@
+/* --- COLORES CORPORATIVOS --- */
+.bg-teal { background-color: #00897b !important; }
+.text-teal { color: #00897b !important; }
+.bg-orange { background-color: #d84315 !important; }
+
+/* --- HEADER (Estilo Reservas/Estaciones) --- */
+.hero-carta {
+    /* Mismo degradado y altura que las otras páginas */
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                url('https://peruretail.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/cevicheria4.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 300px; /* Altura estándar */
+}
+
+/* Sombra para el texto del banner */
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+/* Texto del subtítulo (gris claro transparente) */
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* --- UTILIDADES DE LA CARTA --- */
+.border-bottom-dashed {
+    border-bottom: 1px dashed #ccc;
+}

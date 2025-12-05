@@ -1,0 +1,243 @@
+<div class="container py-5">
+      
+      <!-- HEADER DEL WIZARD -->
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+          <h2 class="text-center fw-bold mb-4">Nueva Reservación</h2>
+          
+          <div class="position-relative d-flex justify-content-between align-items-center mb-4 px-4">
+            <div class="progress position-absolute w-100" style="height: 2px; z-index: 0; left: 0;">
+              <div class="progress-bar bg-primary transition-width" role="progressbar" [style.width]="getProgressBarWidth()"></div>
+            </div>
+            
+            <button class="btn btn-circle position-relative z-1 shadow-sm" 
+                    [class.btn-primary]="step() >= 1" 
+                    [class.btn-secondary]="step() < 1">1</button>
+            <button class="btn btn-circle position-relative z-1 shadow-sm" 
+                    [class.btn-primary]="step() >= 2" 
+                    [class.btn-secondary]="step() < 2">2</button>
+            <button class="btn btn-circle position-relative z-1 shadow-sm" 
+                    [class.btn-primary]="step() >= 3" 
+                    [class.btn-secondary]="step() < 3">3</button>
+          </div>
+          <div class="d-flex justify-content-between text-muted small fw-bold">
+            <span>Datos</span>
+            <span>Menú</span>
+            <span>Pago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-4">
+
+              <!-- PASO 1: DATOS DE RESERVA -->
+              @if (step() === 1) {
+                <div class="fade-in">
+                  <h4 class="mb-4 text-primary fw-bold">1. Datos de la Reserva</h4>
+                  <form [formGroup]="reservaForm">
+                    
+                    <div class="mb-4">
+                      <label class="form-label fw-bold">Sede</label>
+                      <div class="d-flex gap-3">
+                        <!-- Iteramos sobre el array local de sedes -->
+                        @for (sede of sedesLocales; track sede.id) {
+                          <div class="form-check p-0 flex-fill">
+                            <input type="radio" formControlName="sedeId" [value]="sede.id" [id]="'sede'+sede.id" class="btn-check">
+                            <label [for]="'sede'+sede.id" class="btn btn-outline-primary w-100 py-3 fw-bold">
+                              {{ sede.nombre }}
+                            </label>
+                          </div>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-md-4">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-control" formControlName="fecha" [min]="minDate">
+                        @if (reservaForm.get('fecha')?.invalid && reservaForm.get('fecha')?.touched) {
+                           <div class="text-danger small mt-1">Fecha no válida.</div>
+                        }
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label">Hora (11am - 11pm)</label>
+                        <input type="time" class="form-control" formControlName="hora">
+                        @if (reservaForm.get('hora')?.hasError('horarioInvalido')) {
+                           <div class="text-danger small mt-1">Horario de atención: 11:00 - 23:00</div>
+                        }
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label">Nro. Personas</label>
+                        <input type="number" class="form-control" formControlName="nroPersonas" min="1">
+                      </div>
+
+                      <div class="col-12"><hr class="my-4"></div>
+                      
+                      <h5 class="text-muted fw-bold mb-3">Datos del Cliente</h5>
+                      <div class="col-md-6">
+                        <label class="form-label">DNI / Identificación</label>
+                        <input type="text" class="form-control" formControlName="clienteId">
+                      </div>
+                      <div class="col-md-6">
+                         <label class="form-label">Teléfono</label>
+                         <input type="text" class="form-control" formControlName="clienteTelefono">
+                      </div>
+                      <div class="col-md-6">
+                         <label class="form-label">Nombre</label>
+                         <input type="text" class="form-control" formControlName="clienteNombre">
+                      </div>
+                      <div class="col-md-6">
+                         <label class="form-label">Apellido</label>
+                         <input type="text" class="form-control" formControlName="clienteApellido">
+                      </div>
+                      <div class="col-12">
+                         <label class="form-label">Email</label>
+                         <input type="email" class="form-control" formControlName="clienteEmail">
+                      </div>
+                    </div>
+                  </form>
+
+                  <div class="d-flex justify-content-end mt-4">
+                    <button class="btn btn-primary px-5 rounded-pill" 
+                            [disabled]="reservaForm.invalid" 
+                            (click)="next()">
+                      Siguiente
+                    </button>
+                  </div>
+                </div>
+              }
+
+              <!-- PASO 2: MENÚ -->
+              @if (step() === 2) {
+                <div class="fade-in">
+                  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                     <h4 class="mb-0 text-primary fw-bold">2. Selección de Platos</h4>
+                     <div class="bg-dark text-white px-3 py-1 rounded-pill">
+                       Total: S/. {{ totalPedido() | number:'1.2-2' }}
+                     </div>
+                  </div>
+
+                  <div class="menu-container" style="max-height: 500px; overflow-y: auto;">
+                    
+                    @for (cat of categorias(); track cat.id) {
+                      <div class="mb-4">
+                        <h5 class="fw-bold text-uppercase border-start border-4 border-primary ps-2 mb-3">{{ cat.nombre }}</h5>
+                        
+                        <div class="row g-3">
+                          @for (plato of getPlatillosPorCategoria(cat.id); track plato.id) {
+                            <div class="col-md-6">
+                              <div class="card h-100 shadow-sm border-0">
+                                <div class="card-body d-flex flex-column">
+                                  <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold mb-1">{{ plato.nombre }}</h6>
+                                    <span class="text-primary fw-bold">S/. {{ plato.precio }}</span>
+                                  </div>
+                                  <p class="small text-muted mb-3 flex-grow-1">{{ plato.descripcion }}</p>
+                                  
+                                  <!-- Control de Cantidad -->
+                                  <div class="d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-sm btn-outline-secondary rounded-circle" 
+                                            [disabled]="getCantidad(plato.id) === 0"
+                                            (click)="modificarCantidad(plato.id, -1)">-</button>
+                                    
+                                    <span class="mx-3 fw-bold">{{ getCantidad(plato.id) }}</span>
+                                    
+                                    <button class="btn btn-sm btn-primary rounded-circle text-white" 
+                                            (click)="modificarCantidad(plato.id, 1)">+</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    }
+
+                  </div>
+
+                  <div class="d-flex justify-content-between mt-4">
+                    <button class="btn btn-outline-secondary px-4 rounded-pill" (click)="back()">Atrás</button>
+                    <button class="btn btn-primary px-5 rounded-pill" (click)="next()">Resumen</button>
+                  </div>
+                </div>
+              }
+
+              <!-- PASO 3: PAGO -->
+              @if (step() === 3) {
+                <div class="fade-in">
+                  <h4 class="mb-4 text-primary fw-bold">3. Confirmación y Pago</h4>
+                  
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <div class="bg-light p-4 rounded-4 h-100">
+                        <h5 class="fw-bold mb-3">Resumen del Pedido</h5>
+                        <ul class="list-unstyled">
+                          <li class="mb-2"><strong>Cliente:</strong> {{ reservaForm.get('clienteNombre')?.value }} {{ reservaForm.get('clienteApellido')?.value }}</li>
+                          <li class="mb-2"><strong>Fecha:</strong> {{ reservaForm.get('fecha')?.value }} - {{ reservaForm.get('hora')?.value }}</li>
+                          <li class="mb-2"><strong>Personas:</strong> {{ reservaForm.get('nroPersonas')?.value }}</li>
+                          <li class="mb-2"><strong>Sede:</strong> {{ getSedeNombre(reservaForm.get('sedeId')?.value) }}</li>
+                        </ul>
+                        
+                        <hr>
+                        
+                        <div class="list-group list-group-flush bg-transparent">
+                          @for (item of carrito(); track item.idPlatillo) {
+                            <div class="list-group-item bg-transparent d-flex justify-content-between px-0">
+                                <span>{{ item.cantidad }}x {{ getNombrePlatillo(item.idPlatillo) }}</span>
+                                <span class="fw-bold">S/. {{ getSubtotal(item) | number:'1.2-2' }}</span>
+                            </div>
+                          }
+                        </div>
+                        
+                        <div class="d-flex justify-content-between fs-4 fw-bold mt-3 pt-3 border-top border-dark">
+                          <span>Total</span>
+                          <span>S/. {{ totalPedido() | number:'1.2-2' }}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="border p-4 rounded-4">
+                        <h5 class="fw-bold mb-3">Pago Seguro</h5>
+                        <form [formGroup]="pagoForm">
+                          <div class="mb-3">
+                            <label class="form-label">Tarjeta</label>
+                            <input type="text" class="form-control" formControlName="numeroTarjeta" placeholder="0000 0000 0000 0000">
+                          </div>
+                          <div class="row">
+                            <div class="col-6 mb-3">
+                               <label class="form-label">Expira</label>
+                               <input type="text" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="col-6 mb-3">
+                               <label class="form-label">CVV</label>
+                               <input type="text" class="form-control" placeholder="123">
+                            </div>
+                          </div>
+                          <div class="alert alert-info small">
+                             <i class="bi bi-info-circle"></i> Al confirmar, se generará la reserva y el cobro.
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-between mt-4">
+                    <button class="btn btn-outline-secondary px-4 rounded-pill" (click)="back()">Atrás</button>
+                    <button class="btn btn-success px-5 py-3 rounded-pill fw-bold shadow" 
+                            [disabled]="pagoForm.invalid"
+                            (click)="finalizar()">
+                      PAGAR S/. {{ totalPedido() | number:'1.2-2' }}
+                    </button>
+                  </div>
+                </div>
+              }
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
