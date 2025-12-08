@@ -1,0 +1,203 @@
+<div class="d-flex" id="wrapper">
+    
+    <div class="bg-dark border-end" id="sidebar-wrapper">
+        <div class="sidebar-heading text-center py-4 primary-text fs-4 fw-bold text-uppercase border-bottom">
+            <i class="bi bi-shop me-2"></i>Admin
+        </div>
+        <div class="list-group list-group-flush my-3">
+            <a href="#" class="list-group-item list-group-item-action bg-transparent second-text active">
+                <i class="bi bi-calendar-check-fill me-2"></i>Reservas
+            </a>
+            <a href="#" class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                <i class="bi bi-egg-fried me-2"></i>Platillos
+            </a>
+            <a href="#" class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                <i class="bi bi-people-fill me-2"></i>Clientes
+            </a>
+            <a routerLink="/admin/login" class="list-group-item list-group-item-action bg-transparent text-danger fw-bold mt-5">
+                <i class="bi bi-box-arrow-left me-2"></i>Cerrar Sesión
+            </a>
+        </div>
+    </div>
+
+    <div id="page-content-wrapper">
+        
+        <nav class="navbar navbar-expand-lg navbar-light bg-light py-4 px-4 border-bottom">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-list primary-text fs-4 me-3" id="menu-toggle"></i>
+                <div class="d-flex flex-column">
+                    <h2 class="fs-2 m-0 text-dark fw-bold">Panel de Control</h2>
+                    <span class="text-muted small">Bienvenido de nuevo, Administrador</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid px-4 py-5">
+            
+            <div class="row g-3 mb-5">
+                <div class="col-md-4">
+                    <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded-3 border-start-teal h-100 card-hover">
+                        <div>
+                            <p class="text-muted mb-0 small text-uppercase fw-bold">Reservas Totales</p>
+                            <h2 class="fw-bold text-dark m-0">{{ totalReservas }}</h2>
+                        </div>
+                        <div class="icon-box bg-teal-light text-teal">
+                            <i class="bi bi-journal-bookmark-fill fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded-3 border-start-blue h-100 card-hover">
+                        <div>
+                            <p class="text-muted mb-0 small text-uppercase fw-bold">Clientes Esperados</p>
+                            <h2 class="fw-bold text-dark m-0">{{ totalPersonas }}</h2>
+                        </div>
+                        <div class="icon-box bg-blue-light text-primary">
+                            <i class="bi bi-people-fill fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white shadow-sm d-flex justify-content-around align-items-center rounded-3 border-start-orange h-100 card-hover">
+                        <div>
+                            <p class="text-muted mb-0 small text-uppercase fw-bold">Sede más activa</p>
+                            <h3 class="fw-bold text-dark m-0 fs-4">Sede Ica</h3>
+                        </div>
+                        <div class="icon-box bg-orange-light text-orange">
+                            <i class="bi bi-geo-alt-fill fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-white py-3 px-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-0 text-dark">Reservas Recientes</h5>
+                        <small class="text-muted">Gestiona y confirma la asistencia</small>
+                    </div>
+                    <div class="d-flex gap-2 w-100 w-md-auto">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control bg-light border-start-0" placeholder="Buscar cliente o DNI...">
+                        </div>
+                        <button (click)="nuevaReserva()" class="btn btn-teal fw-bold d-flex align-items-center gap-2 text-nowrap">
+                            <i class="bi bi-plus-lg"></i> <span class="d-none d-md-inline">Nueva</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-secondary">
+                                <tr>
+                                    <th class="ps-4 py-3 small text-uppercase">Sede</th>
+                                    <th class="py-3 small text-uppercase">Fecha y Hora</th>
+                                    <th class="py-3 small text-uppercase">Cliente</th>
+                                    <th class="py-3 small text-uppercase">Contacto</th>
+                                    <th class="py-3 text-center small text-uppercase">Pax</th>
+                                    <th class="pe-4 py-3 text-end small text-uppercase">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let reserva of reservas">
+                                    <td class="ps-4">
+                                        <span class="badge rounded-pill" [ngClass]="reserva.sede === 'Sede Ica' ? 'bg-primary' : 'bg-info text-dark'">
+                                            {{ reserva.sede }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">{{ reserva.fecha }}</div>
+                                        <div class="small text-muted"><i class="bi bi-clock me-1"></i>{{ reserva.hora }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">{{ reserva.cliente }}</div>
+                                        <div class="small text-muted">DNI: {{ reserva.dni }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center text-muted"><i class="bi bi-whatsapp text-success me-2"></i> {{ reserva.telefono }}</div>
+                                    </td>
+                                    <td class="text-center"><span class="fw-bold fs-5 text-dark">{{ reserva.personas }}</span></td>
+                                    <td class="pe-4 text-end">
+                                        <button (click)="abrirModalEditar(reserva)" class="btn btn-sm btn-light text-primary me-2 shadow-sm" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+                                        <button (click)="eliminarReserva(reserva.id)" class="btn btn-sm btn-light text-danger shadow-sm" title="Eliminar">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      
+      <div class="modal-header bg-teal text-white">
+        <h5 class="modal-title fw-bold">
+            <i class="bi bi-pencil-square me-2"></i>Editar Reserva
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body p-4">
+        <form>
+            <div class="mb-3">
+                <label class="form-label fw-bold small">Sede</label>
+                <select class="form-select" [(ngModel)]="reservaSeleccionada.sede" name="sede">
+                    <option value="Sede Ica">Sede Ica</option>
+                    <option value="Sede Pisco">Sede Pisco</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold small">Fecha</label>
+                    <input type="date" class="form-control" [(ngModel)]="reservaSeleccionada.fecha" name="fecha">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold small">Hora</label>
+                    <input type="time" class="form-control" [(ngModel)]="reservaSeleccionada.hora" name="hora">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold small">Nombre Cliente</label>
+                <input type="text" class="form-control" [(ngModel)]="reservaSeleccionada.cliente" name="cliente">
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold small">DNI</label>
+                    <input type="text" class="form-control" [(ngModel)]="reservaSeleccionada.dni" name="dni">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold small">Teléfono</label>
+                    <input type="text" class="form-control" [(ngModel)]="reservaSeleccionada.telefono" name="telefono">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold small">Número de Personas</label>
+                <input type="number" class="form-control" [(ngModel)]="reservaSeleccionada.personas" name="personas">
+            </div>
+
+        </form>
+      </div>
+      
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-teal fw-bold" (click)="guardarCambios()">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+</div>

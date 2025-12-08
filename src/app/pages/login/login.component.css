@@ -1,0 +1,45 @@
+.admin-container {
+    min-height: 100vh;
+    background-color: #e0f2f1; /* Fondo turquesa muy suave */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Color Turquesa Corporativo */
+.bg-teal {
+    background-color: #00897b !important;
+}
+
+.text-teal {
+    color: #00897b !important;
+}
+
+/* Botón Personalizado */
+.btn-teal {
+    background-color: #00897b;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-teal:hover {
+    background-color: #00695c;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Estilos de Inputs */
+.form-control:focus {
+    box-shadow: none;
+    border-color: #00897b;
+}
+
+/* El fondo de los iconos dentro del input */
+.input-group-text {
+    background-color: #f8f9fa;
+}
+
+.hover-link:hover {
+    color: #00897b !important;
+}
