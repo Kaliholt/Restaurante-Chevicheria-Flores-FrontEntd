@@ -4,12 +4,23 @@ import { CartaComponent } from './pages/carta/carta.component';
 import { EstacionComponent } from './pages/estacion/estacion.component';
 import { ReservaComponent } from './pages/reserva/reserva.component';
 import { NuevaReservaComponent } from './pages/nueva-reserva/nueva-reserva.component';
-
+import { LoginComponent } from './pages/login/login.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component'
+import { MainLayoutComponent } from './components/main-layout/main-layout.component';
 
 export const routes: Routes = [
-    {path: '', component: HomeComponent},
-    {path: 'carta', component: CartaComponent},
+    {
+        path: '', 
+        component: MainLayoutComponent,
+        children: [
+            {path: '', redirectTo: 'home', pathMatch: 'full'},
+            {path: 'home', component: HomeComponent},
+            {path: 'carta', component: CartaComponent},
+            {path: 'reserva', component: ReservaComponent},
+            {path: 'nueva-reservacion', component: NuevaReservaComponent},
+        ]
+    },
     {path: 'estacion', component: EstacionComponent},
-    {path: 'reserva', component: ReservaComponent},
-    {path: 'nueva-reservacion', component: NuevaReservaComponent}
+    {path: 'login', component: LoginComponent},
+    {path: 'dashboard', component: DashboardComponent}
 ];

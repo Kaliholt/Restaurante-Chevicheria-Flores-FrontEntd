@@ -1,0 +1,45 @@
+/* Color corporativo */
+.text-teal {
+    color: #00897b !important;
+}
+
+/* Enlaces del Footer (Gris a Blanco) */
+.footer-link {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    padding-left: 5px; /* Pequeño efecto de movimiento */
+    text-decoration: none;
+}
+
+/* Iconos Sociales */
+.social-icon {
+    color: white;
+    background-color: rgba(255,255,255,0.1);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #00897b; /* Se vuelve turquesa al pasar el mouse */
+}
+
+/* Enlace Admin (Discreto) */
+.admin-link {
+    color: rgba(255, 255, 255, 0.3); /* Muy oscuro para que no resalte tanto */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.admin-link:hover {
+    color: #00897b; /* Resalta si lo buscas intencionalmente */
+}

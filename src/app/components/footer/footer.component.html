@@ -1,3 +1,59 @@
-<footer class="bg-black text-secondary text-center py-4 fs-6">
-    <p class="mb-0">&copy; 2024 Cevichería Flores. Proyecto Universitario.</p>
+<footer class="bg-dark text-white pt-5 pb-3 mt-auto">
+    <div class="container">
+        <div class="row g-4 justify-content-between">
+            
+            <div class="col-md-4">
+                <h4 class="fw-bold text-teal mb-3">Cevichería Flores</h4>
+                <p class="text-white-50 small">
+                    Llevando el auténtico sabor iqueño y pisqueño a tu mesa desde 2010. 
+                    Frescura garantizada.
+                </p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <h5 class="fw-bold text-white mb-3">Explorar</h5>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li><a routerLink="/" class="footer-link">Inicio</a></li>
+                    <li><a routerLink="/carta" class="footer-link">Nuestra Carta</a></li>
+                    <li><a routerLink="/estaciones" class="footer-link">Estaciones</a></li>
+                    <li><a routerLink="/reserva" class="footer-link">Reservas</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h5 class="fw-bold text-white mb-3">Visítanos</h5>
+                <ul class="list-unstyled d-flex flex-column gap-3">
+                    <li class="d-flex align-items-start gap-2 text-white-50 small">
+                        <i class="bi bi-geo-alt-fill text-teal mt-1"></i>
+                        <span>Av. Ayabaca N° 127, Ica<br>Calle San Martín 150, Pisco</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2 text-white-50 small">
+                        <i class="bi bi-telephone-fill text-teal"></i>
+                        <span>900 729 411</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2 text-white-50 small">
+                        <i class="bi bi-clock-fill text-teal"></i>
+                        <span>Mar - Dom: 12:00 pm - 10:00 pm</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center">
+            <p class="small text-white-50 mb-2 mb-md-0">
+                &copy; 2025 Cevichería Flores. Todos los derechos reservados.
+            </p>
+            
+            <a routerLink="/login" class="admin-link small d-flex align-items-center gap-1">
+                <i class="bi bi-lock-fill"></i> Acceso Staff
+            </a>
+        </div>
+    </div>
 </footer>
