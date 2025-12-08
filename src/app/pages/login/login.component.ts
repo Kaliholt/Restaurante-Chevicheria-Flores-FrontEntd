@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { UsuarioService } from '../../service/usuario.service';
+import { Usuario } from '../../model/usuario.model';
 
 @Component({
   selector: 'app-login',
@@ -11,27 +13,26 @@ import { Router, RouterLink } from '@angular/router';
 export class LoginComponent {
   mostrarError: boolean = false;
 
+  private usuarioService = inject(UsuarioService);
   private router = inject(Router);
 
-  // Función que se ejecuta al dar click en INGRESAR
-  validarLogin(usuario: string, contrasenia: string) {
-    
-    // AQUÍ DEFINES TU USUARIO Y CONTRASEÑA FIJOS
-    const usuarioCorrecto = 'admin';
-    const passCorrecto = '123456';
 
-    if (usuario === usuarioCorrecto && contrasenia === passCorrecto) {
-      console.log('Login Exitoso');
-      this.mostrarError = false;
-      
-      // Aquí redirigiremos al Dashboard (CRUD) cuando lo crees
-      // this.router.navigate(['/admin/dashboard']); 
-      alert("¡Bienvenido Administrador! (Aquí iremos al CRUD)");
-      
-      this.router.navigate(['/dashboard']);
+  
+  validarLogin(nombreUsuario: string, contrasenia: string) {
+  
 
-    } else {
-      this.mostrarError = true; // Esto hace aparecer la alerta roja en el HTML
-    }
+    this.usuarioService.getUsuario('admin').subscribe({
+      next: user => {
+        if(nombreUsuario == user.username && contrasenia == user.password) {
+          this.mostrarError = false;
+          alert('¡Bienvenido Aministrador!');
+          this.router.navigate(['/dashboard']);
+        } else {
+          this.mostrarError = true;
+        }
+      },
+      error: e => console.error('Error: ' + e)
+    });
+
   }
 }
