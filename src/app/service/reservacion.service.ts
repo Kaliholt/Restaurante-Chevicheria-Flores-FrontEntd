@@ -26,4 +26,8 @@ export class ReservacionService {
   createReservacion(reservacion : Reservacion) : Observable<Reservacion> {
     return this.http.post<Reservacion>(this.url, reservacion);
   }
+
+  updateReservacion(id: Number, reservacion : Reservacion) : Observable<Reservacion> {
+    return this.http.put<Reservacion>(`${this.url}/${id}`, reservacion);
+  }
 }

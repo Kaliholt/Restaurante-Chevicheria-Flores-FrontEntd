@@ -29,6 +29,9 @@ export class DashboardReservasComponent {
     if(index !== -1) {
       this.reservas[index] = this.registroSeleccionado;
 
+      const idReserva = this.reservas[index].id || 2;
+      this.reservasService.updateReservacion(idReserva, this.reservas[index]).subscribe();
+
       this.reservas = { ...this.reservas };
     }
 
@@ -39,11 +42,11 @@ export class DashboardReservasComponent {
   columnas : TableColumn[] = [
     {header: 'ID', field: 'id', type: 'double-line'},
     {header: 'ID Cliente', field: 'idCliente', type: 'text', align: 'center'},
-    {header: 'Sede', field: 'sede', type: 'badge', align: 'center'},
-    {header: 'Estado', field: 'estado', type: 'text', align: 'center'},
-    {header: 'Fecha', field: 'fecha', type: 'date', align: 'center'},
-    {header: 'Hora', field: 'hora', type: 'text', align: 'center'},
-    {header: 'N° Personas', field: 'nroPersonas', type: 'number', align: 'center'},
+    {header: 'Sede', field: 'sede', type: 'badge', align: 'center', editable: true},
+    {header: 'Estado', field: 'estado', type: 'text', align: 'center', editable: true},
+    {header: 'Fecha', field: 'fecha', type: 'date', align: 'center', editable: true},
+    {header: 'Hora', field: 'hora', type: 'text', align: 'center', editable: true},
+    {header: 'N° Personas', field: 'nroPersonas', type: 'number', align: 'center', editable: true},
     {header: 'Acciones', field: 'actions', type: 'actions', align: 'right'},
   ];
 
@@ -67,7 +70,7 @@ export class DashboardReservasComponent {
   }
 
   onTableAction(event : {action: String, row: any}) {
-      if(event.action == 'edit') console.log('editando', event.row);
+      if(event.action == 'edit') this.abrirModalEditar(event.row);
       if(event.action == 'delete') console.log('Eliminando', event.row.id);
   }
 }

@@ -30,7 +30,7 @@ export class DashboardPlatillosComponent {
     if(index !== -1) {
       this.platillos[index] = this.registroSeleccionado;
 
-      this.platilloService.updatePlatillo(this.platillos[index].id, this.platillos[index]);
+      this.platilloService.updatePlatillo(this.platillos[index].id, this.platillos[index]).subscribe();
 
       this.platillos = { ...this.platillos };
     }
