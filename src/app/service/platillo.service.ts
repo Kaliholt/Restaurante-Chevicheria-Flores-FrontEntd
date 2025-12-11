@@ -27,4 +27,8 @@ export class PlatilloService {
   deletePlatillo(id : String) : Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
+
+  updatePlatillo(id: Number, platillo : Platillo) : Observable<Platillo> {
+    return this.http.put<Platillo>(`${this.url}/${id}`, platillo);
+  }
 }

@@ -30,6 +30,8 @@ export class DashboardPlatillosComponent {
     if(index !== -1) {
       this.platillos[index] = this.registroSeleccionado;
 
+      this.platilloService.updatePlatillo(this.platillos[index].id, this.platillos[index]);
+
       this.platillos = { ...this.platillos };
     }
 
@@ -38,12 +40,12 @@ export class DashboardPlatillosComponent {
 
   columnas : TableColumn[] = [
     {header: 'ID', field: 'id', type: 'text'},
-    {header: 'ID Categoria', field: 'idCategoria', type: 'text', align: 'center'},
-    {header: 'Nombre', field: 'nombre', type: 'text', align: 'center'},
-    {header: 'Descripcion', field: 'descripcion', type: 'text', align: 'center'},
-    {header: 'Url', field: 'url', type: 'text', align: 'center'},
-    {header: 'Disponible', field: 'estaDisponible', type: 'text', align: 'center'},
-    {header: 'Precio', field: 'precio', type: 'currency', align: 'center'},
+    {header: 'ID Categoria', field: 'idCategoria', type: 'text', align: 'center', editable: true},
+    {header: 'Nombre', field: 'nombre', type: 'text', align: 'center', editable: true},
+    {header: 'Descripcion', field: 'descripcion', type: 'text', align: 'center', editable: true},
+    {header: 'Url', field: 'url', type: 'text', align: 'center', editable: true},
+    {header: 'Disponible', field: 'estaDisponible', type: 'text', align: 'center', editable: true},
+    {header: 'Precio', field: 'precio', type: 'currency', align: 'center', editable: true},
     {header: 'Acciones', field: 'actions', type: 'actions', align: 'right'},
   ];
 
@@ -66,7 +68,7 @@ export class DashboardPlatillosComponent {
   }
 
   onTableAction(event : {action: String, row: any}) {
-      if(event.action == 'edit') console.log('editando', event.row);
+      if(event.action == 'edit') this.abrirModalEditar(event.row);
       if(event.action == 'delete') console.log('Eliminando', event.row.id);
   }
 }
