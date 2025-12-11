@@ -31,6 +31,9 @@ export class DashboardClientesComponent {
     if(index !== -1) {
       this.clientes[index] = this.registroSeleccionado;
 
+      console.log(this.clientes[index]);
+      this.clienteService.updateCliente(this.clientes[index].id, this.clientes[index]).subscribe();
+
       this.clientes = { ...this.clientes };
     }
 

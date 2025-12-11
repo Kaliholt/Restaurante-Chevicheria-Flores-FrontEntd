@@ -46,28 +46,40 @@ export class DataTableComponent {
   searchText: string = '';
   filteredData: any[] = []; 
   
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['data']) {
-      const safeData = this.data || [];
+  listData: any[] = []; 
 
-      this.filteredData = [...safeData];
-      this.filterData(); 
+ngOnChanges(changes: SimpleChanges): void {
+  if (changes['data']) {
+    
+    if (Array.isArray(this.data)) {
+      this.listData = [...this.data];
+    } 
+
+    else if (this.data && typeof this.data === 'object') {
+      this.listData = Object.values(this.data);
     }
+
+    else {
+      console.warn('Formato desconocido, se inicia vacío.');
+      this.listData = [];
+    }
+
+    this.filteredData = [...this.listData];
+    this.filterData(); 
   }
+}
   
-  filterData(): void {
+filterData(): void {
     if (!this.searchText) {
-      this.filteredData = [...this.data]; 
+      this.filteredData = [...this.listData]; 
       return;
     }
 
     const searchLower = this.searchText.toLowerCase();
 
-    this.filteredData = this.data.filter(row => {
-      
+    this.filteredData = this.listData.filter(row => {
       return this.columns.some(col => {
         const cellValue = row[col.field];
-      
         return (cellValue !== null && cellValue !== undefined) 
           ? cellValue.toString().toLowerCase().includes(searchLower)
           : false;

@@ -26,4 +26,8 @@ export class ClienteService {
   deleteCliente(id: String) : Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
+
+  updateCliente(id: String, cliente: Cliente) : Observable<Cliente> {
+    return this.http.put<Cliente>(`${this.url}/${id}`, cliente);
+  }
 }
