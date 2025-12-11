@@ -1,0 +1,120 @@
+<div class="mb-3">
+  <div class="input-group shadow-sm">
+    <span class="input-group-text bg-white border-end-0 text-muted ps-3">
+      <i class="bi bi-search"></i>
+    </span>
+    <input 
+      type="text" 
+      class="form-control border-start-0 ps-2" 
+      placeholder="Buscar..." 
+      [(ngModel)]="searchText"
+      (input)="filterData()">
+  </div>
+</div>
+
+<div class="table-responsive bg-white shadow-sm rounded border">
+  <table class="table table-hover align-middle mb-0">
+    
+    <thead class="bg-light text-secondary">
+      <tr>
+        @for (col of columns; track col.field; let first = $first; let last = $last) {
+          <th class="py-3 small text-uppercase border-0 fw-bold opacity-50"
+              [class.ps-4]="first" 
+              [class.pe-4]="last"
+              [class.text-center]="col.align === 'center'"
+              [class.text-end]="col.align === 'right'"
+              [style.width]="col.width">
+            {{ col.header }}
+          </th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (row of filteredData; track row) {
+        <tr>
+          @for (col of columns; track col.field; let first = $first; let last = $last) {
+            <td [class.ps-4]="first" 
+                [class.pe-4]="last"
+                [class.text-center]="col.align === 'center'"
+                [class.text-end]="col.align === 'right'">
+
+              @switch (col.type) {
+                
+                @case ('badge') {
+                  <span class="badge rounded-pill" 
+                        [ngClass]="col.badgeColorFn ? col.badgeColorFn(row[col.field]) : 'bg-secondary'">
+                    {{ row[col.field] }}
+                  </span>
+                }
+
+                @case ('double-line') {
+                  <div class="fw-bold text-dark">{{ row[col.field] }}</div>
+                  @if (col.subField) {
+                    <div class="small text-muted">
+                      @if(col.field.includes('fecha')) { <i class="bi bi-clock me-1"></i> }
+                      @if(col.subField.includes('dni')) { DNI: }
+                      {{ row[col.subField] }}
+                    </div>
+                  }
+                }
+
+                @case ('contact') {
+                  <div class="d-flex align-items-center text-muted justify-content-center justify-content-lg-start">
+                    <i class="bi bi-whatsapp text-success me-2 fs-6"></i> 
+                    {{ row[col.field] }}
+                  </div>
+                }
+
+                @case ('number') {
+                  <span class="fw-bold fs-5 text-dark">{{ row[col.field] }}</span>
+                }
+
+                @case ('actions') {
+                  <div class="d-flex justify-content-end gap-2">
+                    @for (btn of actions; track btn.action) {
+                      <button (click)="handleAction(btn.action, row)" 
+                              class="btn btn-sm shadow-sm border" 
+                              [class]="btn.class"
+                              title="Acción">
+                        <i [class]="btn.icon"></i>
+                      </button>
+                    }
+                  </div>
+                }
+
+                 @case ('currency') {
+                  <span class="fw-bold text-dark">S/ {{ row[col.field] | number:'1.2-2' }}</span>
+                }
+
+                @case ('date') {
+                  <span class="text-dark">
+                    {{ row[col.field] | date:'dd/MM/yyyy' }}
+                  </span>
+                }
+
+                @case ('email') {
+                  <div class="d-flex align-items-center text-muted justify-content-center justify-content-lg-start">
+                    <i class="bi bi-envelope-fill text-primary me-2 fs-6"></i> 
+                    {{ row[col.field] }}
+                  </div>
+                }
+
+                @default {
+                  <span class="text-dark">{{ row[col.field] }}</span>
+                }
+              }
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns.length" class="text-center py-5 text-muted">
+            <i class="bi bi-search display-6 mb-3 d-block opacity-50"></i>
+            No se encontraron resultados para "{{ searchText }}"
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

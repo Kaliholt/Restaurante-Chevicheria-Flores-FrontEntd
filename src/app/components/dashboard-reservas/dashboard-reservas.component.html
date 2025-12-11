@@ -1,0 +1,55 @@
+<app-data-table
+    [data]="reservas"
+    [columns]="columnas"
+    [actions]="botones" 
+    (onAction)="onTableAction($event)">
+</app-data-table>
+
+<div class="modal fade" id="modalEdicion" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Editar</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+        <div class="modal-body">
+            <form>
+                @for (col of columnas; track col.field) {
+      
+                    @if (col.editable) {
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ col.header }}</label>
+                        
+                            <input 
+                              [type]="col.inputType || 'text'" 
+                              class="form-control"
+                              [name]="col.field"
+                              [(ngModel)]="registroSeleccionado[col.field]">
+
+                            @if (col.subField) {
+                              <input 
+                                type="text" 
+                                class="form-control mt-2"
+                                [name]="col.subField"
+                                [placeholder]="'Editar ' + col.subField"
+                                [(ngModel)]="registroSeleccionado[col.subField]">
+                              <div class="form-text small">Edita arriba el valor secundario ({{col.subField}})</div>
+                            }
+                        </div>
+                    }
+                }
+            </form>
+        </div>
+      
+        <div div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" 
+                    data-bs-dismiss="modal" 
+                    (click)="guardarCambios()">
+              Guardar Cambios
+            </button>
+        </div>
+    </div>
+  </div>
+</div>

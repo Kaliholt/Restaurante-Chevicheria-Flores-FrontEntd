@@ -7,6 +7,9 @@ import { NuevaReservaComponent } from './pages/nueva-reserva/nueva-reserva.compo
 import { LoginComponent } from './pages/login/login.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component'
 import { MainLayoutComponent } from './components/main-layout/main-layout.component';
+import { DashboardClientesComponent } from './components/dashboard-clientes/dashboard-clientes.component';
+import { DashboardPlatillosComponent } from './components/dashboard-platillos/dashboard-platillos.component';
+import { DashboardReservasComponent } from './components/dashboard-reservas/dashboard-reservas.component';
 
 export const routes: Routes = [
     {
@@ -22,5 +25,14 @@ export const routes: Routes = [
     },
     {path: 'estacion', component: EstacionComponent},
     {path: 'login', component: LoginComponent},
-    {path: 'dashboard', component: DashboardComponent}
+    {
+        path: 'dashboard', 
+        component: DashboardComponent,
+        children: [
+            {path: 'clientes', component: DashboardClientesComponent},
+            {path: 'reservas', component: DashboardReservasComponent},
+            {path: 'platillos', component: DashboardPlatillosComponent},
+            {path: '', redirectTo: 'clientes', pathMatch: 'full'}
+        ]
+    }
 ];
